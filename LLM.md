@@ -59,7 +59,8 @@ Commit and push directly to `main`.
   Aebiten holds none: `ui.canvas_create` returns a canvas *id* (stays `int`,
   as does `e.canvas`), and every `canvas_*` call takes that id. If you ever
   need the canvas as a widget, use `ui.canvas_widget(id)`, which returns a
-  `Widget`. Verified: the engine and all examples compile unchanged against it.
+  `Widget`; "no widget" is `ui.NO_WIDGET` (aether-ui 1cb4c82e, Aether
+  0.974.0). Verified: the engine and all examples compile unchanged against it.
 - **`aether.toml` pins `-O2` and that is not cosmetic.** The inlined
   accessors only pay off under the optimizer; the C substrate that used to
   carry these loops was deleted (commit f47b31e26) on the strength of the
