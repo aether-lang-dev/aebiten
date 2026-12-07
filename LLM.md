@@ -55,6 +55,11 @@ Commit and push directly to `main`.
   PATH shadow is gone; `/usr/local/bin` is the installed toolchain, and
   `../aether/build` holds whatever that sibling last compiled — the two
   drift, so check `ae --version` before trusting a perf number.
+- **aether-ui's handles are `Widget` (`type Widget = distinct int`).**
+  Aebiten holds none: `ui.canvas_create` returns a canvas *id* (stays `int`,
+  as does `e.canvas`), and every `canvas_*` call takes that id. If you ever
+  need the canvas as a widget, use `ui.canvas_widget(id)`, which returns a
+  `Widget`. Verified: the engine and all examples compile unchanged against it.
 - **`aether.toml` pins `-O2` and that is not cosmetic.** The inlined
   accessors only pay off under the optimizer; the C substrate that used to
   carry these loops was deleted (commit f47b31e26) on the strength of the
