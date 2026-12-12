@@ -73,11 +73,11 @@ Install the released toolchain with the shared, version-pinned installer
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/aether-lang-dev/aeb/main/get.sh \
-  | AE_PIN=0.984.0 AEB_REF=v0.347 sh
+  | AE_PIN=0.984.0 AEB_REF=v0.353 sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-This ensures `ae` 0.984.0 or newer and installs `aeb` v0.347 under
+This ensures `ae` 0.984.0 or newer and installs `aeb` v0.353 under
 `~/.local` (`PREFIX` overrides it), using release binaries where available.
 These bootstrap versions are separate from the project's minimum API floor.
 
