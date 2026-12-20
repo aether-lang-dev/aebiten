@@ -20,7 +20,9 @@ for t in test_core test_png test_util test_vector test_audio test_text; do
 done
 
 echo "=== Phase 1: build all ported examples ==="
-if aeb all.ae > /tmp/ci_ae_build.log 2>&1; then
+# The snake smoke below drives the app through aether-ui's test driver, which
+# is out of a build unless asked for.
+if AETHER_UI_WITH_DRIVER=1 aeb all.ae > /tmp/ci_ae_build.log 2>&1; then
     echo "  PASS build"
 else
     echo "  FAIL build (see /tmp/ci_ae_build.log)"

@@ -15,10 +15,13 @@
 // aebitenui — consumer-local aeb library module for building the Aether port
 // of Ebiten against a sibling aether-ui checkout.
 //
-// Mirrors aether-ui's build_support/aetherui ui_backend builder (the ~50-line
-// per-platform backend-link block), with one difference: the aether-ui repo
-// root is the SIBLING checkout (../aether-ui relative to this repo), or
-// $AETHER_UI_ROOT when set.
+// aether-ui's own ui_backend builder does the per-OS work (its ui/module.ae
+// brings the backend sources, frameworks and pkg-config packages since
+// aether-ui fa1223f9); this only finds the checkout: the SIBLING ../aether-ui
+// relative to this repo, or $AETHER_UI_ROOT when set. A copy of that per-OS
+// block used to live here, drifted, and linked the backend a second time.
+// AETHER_UI_WITH_DRIVER=1 in the environment compiles in the test driver
+// (ci.sh's snake smoke), as ui_backend reads it.
 //
 //   aether.program(b) {
 //       source("../../<app>.ae")
@@ -28,18 +31,9 @@
 //   }
 
 import std.string
-import std.os (platform, os_getenv)
+import std.os (os_getenv)
 import aether
-import aether (extra_source, link_flag, include_dir)
-
-// The Aether SDK prefix (see aether-ui build_support for the rationale).
-sdk_prefix() -> string {
-    p = os_getenv("AETHER_UI_SDK_PREFIX")
-    if p != null {
-        if string.length(p) > 0 { return p }
-    }
-    return "/usr/local"
-}
+import build_support.aetherui (ui_backend)
 
 // The aether-ui checkout that supplies the ui/vg modules and native backends.
 aui_root(root: string) -> string {
@@ -51,75 +45,5 @@ aui_root(root: string) -> string {
 }
 
 builder aebiten_backend(root: string) {
-    sdk = sdk_prefix()
-    aui = aui_root(root)
-    include_dir("${sdk}/include/aether/runtime")
-    include_dir("${sdk}/include/aether/runtime/actors")
-    include_dir("${sdk}/include/aether/std")
-    include_dir("${sdk}/include/aether/std/collections")
-    link_flag("-L${sdk}/lib/aether")
-    link_flag("-laether")
-    link_flag("-pthread")
-    link_flag("-lm")
-    link_flag("$(ae cflags --libs 2>/dev/null)")
-
-    os_name = platform()
-    if string.equals(os_name, "linux") == 1 {
-        extra_source("${aui}/backend/aether_ui_gtk4.c")
-        extra_source("${aui}/backend/aether_ui_test_server.c")
-        extra_source("${aui}/backend/aether_ui_system_extras.c")
-        extra_source("${aui}/backend/aether_ui_sni.c")
-        link_flag("$(pkg-config --cflags gtk4)")
-        // aether-ui's GTK4 backend calls epoxy_gl* (gpuview), and gtk4.pc
-        // names neither epoxy's headers nor its library: link it, as
-        // aether-ui's own aetherui builder does.
-        link_flag("$(pkg-config --cflags epoxy)")
-        link_flag("$(pkg-config --libs epoxy)")
-        link_flag("$(pkg-config --libs gtk4)")
-    }
-    if string.equals(os_name, "freebsd") == 1 {
-        extra_source("${aui}/backend/aether_ui_gtk4.c")
-        extra_source("${aui}/backend/aether_ui_test_server.c")
-        extra_source("${aui}/backend/aether_ui_system_extras.c")
-        extra_source("${aui}/backend/aether_ui_sni.c")
-        link_flag("$(pkg-config --cflags gtk4)")
-        // aether-ui's GTK4 backend calls epoxy_gl* (gpuview), and gtk4.pc
-        // names neither epoxy's headers nor its library: link it, as
-        // aether-ui's own aetherui builder does.
-        link_flag("$(pkg-config --cflags epoxy)")
-        link_flag("$(pkg-config --libs epoxy)")
-        link_flag("$(pkg-config --libs gtk4)")
-    }
-    if string.equals(os_name, "darwin") == 1 {
-        extra_source("${aui}/backend/aether_ui_macos.m")
-        extra_source("${aui}/backend/aether_ui_test_server.c")
-        extra_source("${aui}/backend/aether_ui_system_extras.c")
-        link_flag("-fobjc-arc")
-        link_flag("-framework AppKit")
-        link_flag("-framework Foundation")
-        link_flag("-framework QuartzCore")
-        link_flag("-framework CoreText")
-        link_flag("-framework ImageIO")
-        link_flag("-framework OpenGL")
-    }
-    if string.equals(os_name, "windows") == 1 {
-        extra_source("${aui}/backend/aether_ui_win32.c")
-        extra_source("${aui}/backend/aether_ui_test_server.c")
-        extra_source("${aui}/backend/aether_ui_system_extras.c")
-        link_flag("-luser32")
-        link_flag("-lgdi32")
-        link_flag("-lgdiplus")
-        link_flag("-lmsimg32")
-        link_flag("-lcomctl32")
-        link_flag("-lcomdlg32")
-        link_flag("-lshell32")
-        link_flag("-lole32")
-        link_flag("-loleaut32")
-        link_flag("-luuid")
-        link_flag("-ldwmapi")
-        link_flag("-luxtheme")
-        link_flag("-lws2_32")
-        link_flag("-lbcrypt")
-        link_flag("-ldbghelp")
-    }
+    ui_backend(aui_root(root))
 }
