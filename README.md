@@ -109,6 +109,11 @@ and an aether toolchain with the inlined `std.mem` accessors (the post-0.578
 build; aether#1733). The repo's `aether.toml` pins `-O2` — the pixel loops
 need the optimizer to exploit the inlined accessors.
 
+aether-ui's `vg` draws with [ae2d](https://github.com/aether-lang-dev/ae2d),
+its git submodule `deps/ae2d`: run `git submodule update --init` in the
+aether-ui checkout. Each example's `.build.ae` puts
+`../aether-ui/deps/ae2d` on the module path.
+
 ## Writing a game
 
 The surface is Aether's trailing-block builder DSL ("config IS code"):

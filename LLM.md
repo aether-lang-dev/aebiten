@@ -55,6 +55,10 @@ Commit and push directly to `main`.
   PATH shadow is gone; `/usr/local/bin` is the installed toolchain, and
   `../aether/build` holds whatever that sibling last compiled — the two
   drift, so check `ae --version` before trusting a perf number.
+- **aether-ui's `deps/ae2d` submodule** (the 2D core its `vg` draws with) must
+  be initialised (`git submodule update --init` in aether-ui), and each
+  example's `.build.ae` puts `../aether-ui/deps/ae2d` on the module path.
+  A missing one shows as `unresolved import 'ae2d.…'`.
 - **aether-ui's handles are `Widget` (`type Widget = distinct int`).**
   Aebiten holds none: `ui.canvas_create` returns a canvas *id* (stays `int`,
   as does `e.canvas`), and every `canvas_*` call takes that id. If you ever

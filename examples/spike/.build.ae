@@ -11,6 +11,7 @@ main() {
             source("spike.ae")
             output("spike")
             lib("${root}/../aether-ui")
+            lib("${root}/../aether-ui/deps/ae2d")
             lib("${root}")
             no_closure_regen()
             aebiten_backend(root)
