@@ -35,7 +35,7 @@ Commit and push directly to `main`.
     examples/<name>/    one aeb node each (.build.ae + <name>.ae)
     tests/              headless; run from the REPO ROOT
     build_support/aebitenui   the backend-link builder
-    lib/vg -> ../../aether-ui/vg   symlink so headless `ae run` finds vg.font
+    lib/vg -> ../../aether-ui/deps/ae2d/vg   symlink so headless `ae run` finds vg.font
 
 ## Environment facts that break the build if wrong
 
@@ -55,8 +55,9 @@ Commit and push directly to `main`.
   PATH shadow is gone; `/usr/local/bin` is the installed toolchain, and
   `../aether/build` holds whatever that sibling last compiled — the two
   drift, so check `ae --version` before trusting a perf number.
-- **aether-ui's `deps/ae2d` submodule** (the 2D core its `vg` draws with) must
-  be initialised (`git submodule update --init` in aether-ui), and each
+- **aether-ui's `deps/ae2d` submodule** (the 2D core, and from aether-ui
+  324cbd29 AeVG's drawing layer too, `vg.font` with it: `lib/vg` needs that
+  commit or later) must be initialised (`git submodule update --init` in aether-ui), and each
   example's `.build.ae` puts `../aether-ui/deps/ae2d` on the module path.
   A missing one shows as `unresolved import 'ae2d.…'`.
 - **aether-ui's handles are `Widget` (`type Widget = distinct int`).**

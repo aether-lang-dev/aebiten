@@ -58,8 +58,8 @@ The two branches are not mirror images, and the gaps are deliberate:
 - `aebiten/vector.ae` — vector: primitives + scanline path fill.
 - `aebiten/audio.ae` — audio players over std.audio.
 - `aebiten/text.ae` — TrueType text into images (aether-ui's pure-Aether
-  `vg.font` parser + the scanline rasterizer; `lib/vg` symlinks the sibling
-  checkout so headless `ae run` resolves it).
+  `vg.font` parser + the scanline rasterizer; `lib/vg` symlinks aether-ui's
+  `deps/ae2d/vg`, where it lives, so headless `ae run` resolves it).
 - `aebiten/module.ae` — the engine (`import aebiten`): game loop, input,
   window/canvas present.
 - `examples/<name>/` — ported examples, one aeb node each

@@ -14,7 +14,7 @@
 
 // test_text.ae — TrueType text into images (vg.font + the scanline
 // rasterizer), against the Ebiten example fonts kept on main.
-//   ae run tests/test_text.ae   (needs lib/vg -> ../aether-ui/vg)
+//   ae run tests/test_text.ae   (needs lib/vg -> ../../aether-ui/deps/ae2d/vg)
 
 import aebiten.core
 import aebiten.text
